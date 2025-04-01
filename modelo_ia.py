@@ -7,7 +7,7 @@ from sklearn.metrics import accuracy_score, classification_report
 from extrator import extrair_caracteristicas
 
 def processar_arquivos(pasta, label):
-    """Processa os arquivos de uma pasta e extrai características."""
+    
     X, y = [], []
     if not os.path.exists(pasta):
         print(f"Aviso: Pasta {pasta} não encontrada.")
@@ -27,7 +27,7 @@ def processar_arquivos(pasta, label):
     return X, y
 
 def carregar_dados(pasta_seguros, pasta_vulneraveis):
-    """Carrega dados seguros e vulneráveis, retornando arrays numpy."""
+    
     X_seguros, y_seguros = processar_arquivos(pasta_seguros, 0)
     X_vulneraveis, y_vulneraveis = processar_arquivos(pasta_vulneraveis, 1)
     
@@ -39,15 +39,15 @@ def carregar_dados(pasta_seguros, pasta_vulneraveis):
     return np.array(X), np.array(y)
 
 def treinar_modelo(pasta_seguros, pasta_vulneraveis, salvar_em="modelos/random_forest.pkl"):
-    """Treina o modelo Random Forest e o salva no caminho especificado."""
+   
     try:
         X, y = carregar_dados(pasta_seguros, pasta_vulneraveis)
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
         
         modelo = RandomForestClassifier(
-            n_estimators=300,  # Aumentando árvores para maior precisão
-            max_depth=20,  # Maior profundidade para capturar padrões complexos
-            min_samples_split=5,  # Evita overfitting
+            n_estimators=300,  
+            max_depth=20, 
+            min_samples_split=5,  
             n_jobs=-1,
             random_state=42
         )
@@ -64,13 +64,13 @@ def treinar_modelo(pasta_seguros, pasta_vulneraveis, salvar_em="modelos/random_f
         print(f"Erro durante o treinamento do modelo: {e}")
 
 def carregar_modelo(caminho="modelos/random_forest.pkl"):
-    """Carrega o modelo salvo."""
+    
     if not os.path.exists(caminho):
         raise FileNotFoundError(f"Modelo não encontrado em {caminho}")
     return joblib.load(caminho)
 
 def prever_codigo(caminho_arquivo, modelo_caminho="modelos/random_forest.pkl"):
-    """Prevê se um arquivo PHP é vulnerável ou seguro."""
+   
     modelo = carregar_modelo(modelo_caminho)
     try:
         if not caminho_arquivo.endswith(".php"):
