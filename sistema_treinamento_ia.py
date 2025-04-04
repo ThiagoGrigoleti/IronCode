@@ -1,5 +1,8 @@
 # sistema_treinamento_ia.py
 import os
+import json
+import sys
+from imblearn.over_sampling import SMOTE
 import numpy as np
 import joblib
 import pandas as pd
@@ -52,7 +55,7 @@ class TreinadorIA:
         return X, y
 
     def balancear_dados(self, X, y):
-        adasyn = ADASYN(random_state=42, n_jobs=-1)
+        adasyn = ADASYN(random_state=42)
         return adasyn.fit_resample(X, y)
 
     def tunar_hiperparametros(self, X, y):
