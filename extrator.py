@@ -53,7 +53,7 @@ class ExtratorCaracteristicas:
 
     def _calcular_media_linhas(self, codigo: str) -> float:
         linhas = [ln.strip() for ln in codigo.splitlines() if ln.strip()]
-        return round(np.mean([len(ln) for ln in linhas], 2) if linhas else 0.0
+        return round(np.mean([len(ln) for ln in linhas]), 2) if linhas else 0.0
 
     def _contar_comentarios(self, codigo: str) -> int:
         return len(re.findall(r'//|#|/\*', codigo))
