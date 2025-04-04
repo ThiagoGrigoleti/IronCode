@@ -1,4 +1,5 @@
 import os
+import json
 import joblib
 import datetime
 import numpy as np
@@ -90,8 +91,13 @@ class AnalisadorPHP:
 if __name__ == "__main__":
     analisador = AnalisadorPHP()
     
-    arquivo_teste = input("Digite o caminho do arquivo PHP para análise: ")
+    if len(sys.argv) > 1:
+        arquivo_teste = os.path.expanduser(sys.argv[1])
+    else:
+        arquivo_teste = input("Caminho do arquivo PHP para análise: ")
+        arquivo_teste = os.path.expanduser(arquivo_teste)  
+    
     resultado = analisador.analisar(arquivo_teste)
     
     print("\n=== Resultado da Análise ===")
-    print(json.dumps(resultado, indent=2, ensure_ascii=False))
+    print(json.dumps(resultado, indent=2, ensure_ascii=False))  
