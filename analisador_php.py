@@ -1,5 +1,6 @@
 import os
 import joblib
+import datetime
 import numpy as np
 from typing import Dict, Any
 from extrator import extrair_caracteristicas
