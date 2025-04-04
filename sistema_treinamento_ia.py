@@ -23,7 +23,7 @@ class TreinadorIA:
             'max_features': ['sqrt', 'log2']
         }
 
-    def carregar_dataset(self, pasta_seguros, pasta_vulneraveis):
+    def carregar_dataset(self, seguros, vulneraveis):
         def processar_pasta(pasta, rotulo):
             X, y = [], []
             for arquivo in os.listdir(pasta):
