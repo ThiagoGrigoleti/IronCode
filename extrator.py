@@ -1,49 +1,68 @@
 import re
 import numpy as np
+from typing import Optional
 
-def extrair_caracteristicas(codigo_php):
-    palavras_chave_perigosas = ["eval", "exec", "shell_exec", "passthru", "system", "proc_open", "popen", "pcntl_exec", "assert", "create_function", "call_user_func", "call_user_func_array"]
-    metodos_requisicao = ["$_GET", "$_POST", "$_REQUEST", "$_COOKIE", "$_FILES", "$_SERVER", "$_SESSION"]
-    funcoes_seguranca = ["htmlspecialchars", "htmlentities", "filter_input", "filter_var", "mysqli_real_escape_string", "password_hash", "password_verify", "prepared statements"]
-    padroes_vulnerabilidades = {
-        "sql_injection": r"\$_(GET|POST|REQUEST|COOKIE|SESSION)\[.*\]",
-        "xss": r"echo\s*\$_(GET|POST|REQUEST|COOKIE)\[.*\]",
-        "file_inclusion": r"(include|require|include_once|require_once)\s*\(.*\$_(GET|POST|REQUEST)\[.*\].*\)",
-        "command_injection": r"(system|exec|shell_exec|passthru|popen|proc_open)\(.*\$_(GET|POST|REQUEST)\[.*\].*\)",
-        "deserializacao_insegura": r"unserialize\s*\(.*\$_(GET|POST|REQUEST)\[.*\].*\)",
-        "upload_inseguro": r"move_uploaded_file\s*\(.*\$_(FILES)\[.*\].*\)",
-        "csrf_potencial": r"(\$_(GET|POST|REQUEST)\[.*\].*=.*\$_(GET|POST|REQUEST)\[.*\])"
-    }
+class ExtratorCaracteristicas:
+    def __init__(self):
+        self._compilar_padroes()
     
-    qtd_palavras_chave = sum(codigo_php.count(func) for func in palavras_chave_perigosas)
-    qtd_metodos_requisicao = sum(codigo_php.count(metodo) for metodo in metodos_requisicao)
-    qtd_funcoes_seguranca = sum(codigo_php.count(func) for func in funcoes_seguranca)
-    
-    ocorrencias_vulnerabilidades = {chave: len(re.findall(padrao, codigo_php)) for chave, padrao in padroes_vulnerabilidades.items()}
-    
-    media_tamanho_linha = np.mean([len(linha) for linha in codigo_php.split("\n") if linha.strip()])
-    
-    qtd_comentarios = len(re.findall(r"//|/\*|\*/|#", codigo_php))
-    
-    qtd_aberturas_tags_php = codigo_php.count("<?php")
-    
-    qtd_variaveis = len(re.findall(r"\$\w+", codigo_php))
-    
-    caracteristicas = [
-        qtd_palavras_chave,
-        qtd_metodos_requisicao,
-        qtd_funcoes_seguranca,
-        ocorrencias_vulnerabilidades["sql_injection"],
-        ocorrencias_vulnerabilidades["xss"],
-        ocorrencias_vulnerabilidades["file_inclusion"],
-        ocorrencias_vulnerabilidades["command_injection"],
-        ocorrencias_vulnerabilidades["deserializacao_insegura"],
-        ocorrencias_vulnerabilidades["upload_inseguro"],
-        ocorrencias_vulnerabilidades["csrf_potencial"],
-        media_tamanho_linha,
-        qtd_comentarios,
-        qtd_aberturas_tags_php,
-        qtd_variaveis
-    ]
-    
-    return np.array(caracteristicas)
+    def _compilar_padroes(self):
+        self.palavras_chave = re.compile(r'\b(eval|exec|shell_exec|passthru|system|proc_open|popen|pcntl_exec|assert|create_function|call_user_func(_array)?)\b')
+        self.variaveis_requisicao = re.compile(r'\$_(GET|POST|REQUEST|COOKIE|FILES|SERVER|SESSION)\b')
+        self.funcoes_seguranca = re.compile(r'\b(htmlspecialchars|htmlentities|filter_input|filter_var|mysqli_real_escape_string|password_hash|password_verify|prepared\s+statement)\b')
+        
+        self.padroes_vulnerabilidade = {
+            'sql_injection': re.compile(r'''(\$_(GET|POST|REQUEST|COOKIE)\s*\[.*?\]\s*['"]?\s*\)?.*?(?:\.|\bOR\b|\bAND\b|\bUNION\b))''', re.IGNORECASE),
+            'xss': re.compile(r'''(echo|print|printf)\s*\$_(GET|POST|REQUEST|COOKIE)\s*\[.*?\]''', re.IGNORECASE),
+            'file_inclusion': re.compile(r'''(include|require)(_once)?\s*\(\s*\$_(GET|POST|REQUEST)\s*\[.*?\]''', re.IGNORECASE),
+            'command_injection': re.compile(r'''(system|exec|shell_exec|passthru|popen|proc_open)\s*\(\s*\$_(GET|POST|REQUEST)\s*\[.*?\]''', re.IGNORECASE),
+            'upload_inseguro': re.compile(r'''move_uploaded_file\s*\(\s*\$_(FILES)\s*\[.*?\]\s*,\s*['"]?\.\./''', re.IGNORECASE)
+        }
+
+    def _contar_ocorrencias(self, codigo: str, padrao) -> int:
+        try:
+            return len(padrao.findall(codigo))
+        except:
+            return 0
+
+    def extrair(self, codigo: str) -> Optional[np.ndarray]:
+        try:
+            if not codigo or len(codigo) > 10_000_000:
+                return None
+                
+            codigo = self._normalizar_codigo(codigo)
+            
+            caracteristicas = [
+                self._contar_ocorrencias(codigo, self.palavras_chave),
+                self._contar_ocorrencias(codigo, self.variaveis_requisicao),
+                self._contar_ocorrencias(codigo, self.funcoes_seguranca),
+                *[self._contar_ocorrencias(codigo, p) for p in self.padroes_vulnerabilidade.values()],
+                self._calcular_media_linhas(codigo),
+                self._contar_comentarios(codigo),
+                self._contar_aberturas_php(codigo),
+                self._contar_variaveis(codigo)
+            ]
+            
+            return np.array(caracteristicas, dtype=np.float32)
+        except Exception as e:
+            print(f"Erro na extração: {str(e)}")
+            return None
+
+    def _normalizar_codigo(self, codigo: str) -> str:
+        return re.sub(r'/\/\*.*?\*/|//.*?$', '', codigo, flags=re.MULTILINE|re.DOTALL)
+
+    def _calcular_media_linhas(self, codigo: str) -> float:
+        linhas = [ln.strip() for ln in codigo.splitlines() if ln.strip()]
+        return round(np.mean([len(ln) for ln in linhas], 2) if linhas else 0.0
+
+    def _contar_comentarios(self, codigo: str) -> int:
+        return len(re.findall(r'//|#|/\*', codigo))
+
+    def _contar_aberturas_php(self, codigo: str) -> int:
+        return codigo.count('<?php')
+
+    def _contar_variaveis(self, codigo: str) -> int:
+        return len(re.findall(r'\$\w+', codigo))
+
+def extrair_caracteristicas(codigo: str) -> Optional[np.ndarray]:
+    return ExtratorCaracteristicas().extrair(codigo)
