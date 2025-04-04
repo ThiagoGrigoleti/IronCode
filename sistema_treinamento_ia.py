@@ -40,8 +40,8 @@ class TreinadorIA:
                         print(f"Erro no arquivo {arquivo}: {str(e)}")
             return np.array(X), np.array(y)
         
-        X_seguro, y_seguro = processar_pasta(pasta_seguros, 0)
-        X_vulneravel, y_vulneravel = processar_pasta(pasta_vulneraveis, 1)
+        X_seguro, y_seguro = processar_pasta(seguros, 0)
+        X_vulneravel, y_vulneravel = processar_pasta(vulneraveis, 1)
         
         X = np.vstack((X_seguro, X_vulneravel))
         y = np.concatenate((y_seguro, y_vulneravel))
