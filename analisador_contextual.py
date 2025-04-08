@@ -30,7 +30,7 @@ class AnalisadorContextual:
                 codigo = f.read()
                 features = extrair_caracteristicas(codigo)
                 
-                if features is None or len(features) != 18:  # Atualize conforme suas features
+                if features is None or len(features) != 18: 
                     return self._resultado_erro("Falha na extração de características")
                 
                 proba = self.modelo.predict_proba([features])[0]
