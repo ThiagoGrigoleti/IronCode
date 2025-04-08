@@ -1,6 +1,7 @@
 # sistema_treinamento_ia.py
 import os
 import json
+import imblearn
 import sys
 from imblearn.over_sampling import SMOTE
 import numpy as np
