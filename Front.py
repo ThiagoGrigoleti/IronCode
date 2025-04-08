@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import subprocess
 import ast
+from PIL import Image, ImageTk  # Adicione no topo do arquivo
 
 class CodeAnalyzerApp:
     def __init__(self, root):
@@ -12,6 +13,14 @@ class CodeAnalyzerApp:
         # Frame principal
         self.main_frame = ttk.Frame(root)
         self.main_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+        
+        # Imagem da logo
+        try:
+         self.logo_image = ImageTk.PhotoImage(Image.open(r"C:\Users\loubi\OneDrive\Documentos\Projeto de Extensao\IronCode\logo.png").resize((200, 200)))
+         self.logo_label = ttk.Label(self.main_frame, image=self.logo_image)
+         self.logo_label.pack(side=tk.TOP, pady=10)
+        except Exception as e:
+            messagebox.showerror("Erro", f"Erro ao carregar imagem: {str(e)}")
         
         # Botões
         self.button_frame = ttk.Frame(self.main_frame)
