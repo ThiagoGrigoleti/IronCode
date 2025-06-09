@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import subprocess
 import ast
-from PIL import Image, ImageTk  # Adicione no topo do arquivo
+from PIL import Image, ImageTk
 
 class CodeAnalyzerApp:
     def __init__(self, root):
@@ -60,7 +60,7 @@ class CodeAnalyzerApp:
 
     def load_code(self):
         file_path = filedialog.askopenfilename(
-            filetypes=[("Arquivos Python", "*.py"), ("Todos os arquivos", "*.*")]
+            filetypes=[("Arquivos Python", "*.php"), ("Todos os arquivos", "*.*")]
         )
         
         if file_path:
