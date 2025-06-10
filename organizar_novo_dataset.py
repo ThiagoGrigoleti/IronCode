@@ -13,9 +13,8 @@ PASTA_SAIDA_SEGUROS = "dados_treinamento/seguros"
 
 def processar_novo_arquivo(arquivo_path: str, pasta_saida: str, prefixo_arquivo: str):
     """
-    Lê um arquivo .txt com códigos separados por linhas em branco,
-    extrai cada bloco e o salva como um arquivo .php individual,
-    adicionando à pasta de saída sem sobrescrever os existentes.
+    Lê um arquivo .txt, usa regex para encontrar todos os blocos de código PHP,
+    e os salva como arquivos individuais na pasta de saída.
     """
     print(f"\nProcessando o novo arquivo de dataset: '{arquivo_path}'...")
 
@@ -41,26 +40,33 @@ def processar_novo_arquivo(arquivo_path: str, pasta_saida: str, prefixo_arquivo:
     with open(arquivo_path, 'r', encoding='utf-8', errors='ignore') as f:
         conteudo = f.read()
 
-    # Separa o conteúdo por duas ou mais quebras de linha (indicando blocos)
-    # Isso é robusto para diferentes tipos de quebras de linha (Windows/Linux)
-    snippets = re.split(r'(?:\r?\n\s*){2,}', conteudo)
-    
+    # --- LÓGICA DE EXTRAÇÃO MELHORADA ---
+    # Em vez de dividir por linhas, procuramos ativamente por blocos válidos.
+    # re.DOTALL faz com que o '.' também corresponda a quebras de linha.
+    pattern = re.compile(r"<\?php.*?\?>", re.DOTALL)
+    snippets = pattern.findall(conteudo)
+
+    if not snippets:
+        print(f"AVISO: Nenhum bloco de código no formato '<?php ... ?>' foi encontrado em {arquivo_path}.")
+        return
+
     contador_arquivos_adicionados = 0
     for snippet in snippets:
         codigo_limpo = snippet.strip()
+        
+        if not codigo_limpo:
+            continue
+        
+        contador_inicial += 1
+        nome_arquivo_saida = f"{prefixo_arquivo}_{contador_inicial}.php"
+        caminho_arquivo_saida = os.path.join(pasta_saida, nome_arquivo_saida)
 
-        # Validação para garantir que é um bloco de código PHP válido e não está vazio
-        if codigo_limpo.startswith("<?php") and codigo_limpo.endswith("?>"):
-            contador_inicial += 1
-            nome_arquivo_saida = f"{prefixo_arquivo}_{contador_inicial}.php"
-            caminho_arquivo_saida = os.path.join(pasta_saida, nome_arquivo_saida)
-
-            try:
-                with open(caminho_arquivo_saida, 'w', encoding='utf-8') as f_out:
-                    f_out.write(codigo_limpo)
-                contador_arquivos_adicionados += 1
-            except Exception as e:
-                print(f"Erro ao salvar o arquivo {nome_arquivo_saida}: {e}")
+        try:
+            with open(caminho_arquivo_saida, 'w', encoding='utf-8') as f_out:
+                f_out.write(codigo_limpo)
+            contador_arquivos_adicionados += 1
+        except Exception as e:
+            print(f"Erro ao salvar o arquivo {nome_arquivo_saida}: {e}")
     
     print(f"Processamento de '{arquivo_path}' concluído. {contador_arquivos_adicionados} novos arquivos foram adicionados.")
 
