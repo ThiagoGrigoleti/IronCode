@@ -1,8 +1,8 @@
-{"code_path": "dados_treinamento/seguros/seguro_127.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 20]]}
-{"code_path": "dados_treinamento/seguros/seguro_112.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 20]]}
-{"code_path": "dados_treinamento/seguros/seguro_130.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[24, 30], [93, 99], [188, 194]]}
+{"code_path": "dados_treinamento/seguros/seguro_127.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_112.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_130.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_96.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_101.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 26]]}
+{"code_path": "dados_treinamento/seguros/seguro_101.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_48.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_15.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_1.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
@@ -12,49 +12,49 @@
 {"code_path": "dados_treinamento/seguros/seguro_92.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_90.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_34.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_91.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[63, 68]]}
+{"code_path": "dados_treinamento/seguros/seguro_91.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_13.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_4.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_22.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_32.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_138.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 22]]}
+{"code_path": "dados_treinamento/seguros/seguro_138.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_86.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_23.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_81.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_2.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[138, 144]]}
+{"code_path": "dados_treinamento/seguros/seguro_2.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_27.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_134.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[55, 61]]}
-{"code_path": "dados_treinamento/seguros/seguro_100.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[124, 129]]}
+{"code_path": "dados_treinamento/seguros/seguro_134.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_100.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_78.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_75.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_39.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_118.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[21, 27]]}
+{"code_path": "dados_treinamento/seguros/seguro_118.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_42.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_131.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_76.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_97.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_99.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_116.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[19, 25]]}
+{"code_path": "dados_treinamento/seguros/seguro_116.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_58.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_12.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_94.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_126.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_59.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_74.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[70, 76]]}
-{"code_path": "dados_treinamento/seguros/seguro_115.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[35, 40]]}
-{"code_path": "dados_treinamento/seguros/seguro_33.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[124, 129]]}
+{"code_path": "dados_treinamento/seguros/seguro_74.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_115.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_33.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_77.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_38.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_61.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_36.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_121.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 22]]}
+{"code_path": "dados_treinamento/seguros/seguro_121.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_82.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_51.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_119.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[23, 28]]}
+{"code_path": "dados_treinamento/seguros/seguro_119.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_25.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_125.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_46.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_105.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[433, 439]]}
+{"code_path": "dados_treinamento/seguros/seguro_105.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_3.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_104.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_16.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
@@ -62,22 +62,22 @@
 {"code_path": "dados_treinamento/seguros/seguro_62.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_140.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_11.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_132.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 20]]}
-{"code_path": "dados_treinamento/seguros/seguro_18.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[64, 70]]}
+{"code_path": "dados_treinamento/seguros/seguro_132.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_18.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_55.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_85.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_73.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_50.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_5.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_129.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[35, 40]]}
+{"code_path": "dados_treinamento/seguros/seguro_129.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_9.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_43.php", "is_vulnerable": 0, "vulnerability_type": "command_execution", "vulnerable_spans": [[44, 185], [64, 69]]}
-{"code_path": "dados_treinamento/seguros/seguro_113.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[19, 25]]}
+{"code_path": "dados_treinamento/seguros/seguro_43.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_113.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_80.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_135.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[46, 51]]}
+{"code_path": "dados_treinamento/seguros/seguro_135.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_35.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_26.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[48, 53]]}
-{"code_path": "dados_treinamento/seguros/seguro_24.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[48, 54], [111, 117]]}
+{"code_path": "dados_treinamento/seguros/seguro_26.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_24.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_47.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_111.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_54.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
@@ -88,192 +88,192 @@
 {"code_path": "dados_treinamento/seguros/seguro_120.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_65.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_63.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_83.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[122, 128]]}
+{"code_path": "dados_treinamento/seguros/seguro_83.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_66.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_103.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[246, 252]]}
+{"code_path": "dados_treinamento/seguros/seguro_103.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_57.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_29.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[80, 85]]}
+{"code_path": "dados_treinamento/seguros/seguro_29.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_67.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_20.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_60.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_44.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_137.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[332, 338], [370, 376]]}
-{"code_path": "dados_treinamento/seguros/seguro_114.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[55, 61]]}
+{"code_path": "dados_treinamento/seguros/seguro_137.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_114.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_56.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_19.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_45.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_28.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[74, 79]]}
-{"code_path": "dados_treinamento/seguros/seguro_108.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[15, 21]]}
+{"code_path": "dados_treinamento/seguros/seguro_28.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_108.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_53.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_72.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[109, 114]]}
+{"code_path": "dados_treinamento/seguros/seguro_72.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_87.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_98.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_21.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_89.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_128.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[15, 21]]}
+{"code_path": "dados_treinamento/seguros/seguro_128.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_49.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_8.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[151, 156]]}
-{"code_path": "dados_treinamento/seguros/seguro_136.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[19, 25]]}
+{"code_path": "dados_treinamento/seguros/seguro_8.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_136.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_17.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_88.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_40.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_139.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[19, 24]]}
+{"code_path": "dados_treinamento/seguros/seguro_139.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_10.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_84.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_64.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_37.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_69.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_122.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 24]]}
+{"code_path": "dados_treinamento/seguros/seguro_122.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_95.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_110.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[13, 19], [47, 53], [83, 89]]}
+{"code_path": "dados_treinamento/seguros/seguro_110.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_79.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_71.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_133.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[19, 25]]}
-{"code_path": "dados_treinamento/seguros/seguro_93.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[97, 103]]}
+{"code_path": "dados_treinamento/seguros/seguro_133.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_93.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_30.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_123.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_141.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[19, 25]]}
-{"code_path": "dados_treinamento/seguros/seguro_117.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[76, 82], [114, 120]]}
-{"code_path": "dados_treinamento/seguros/seguro_107.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 22]]}
-{"code_path": "dados_treinamento/seguros/seguro_124.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[149, 155], [199, 205]]}
+{"code_path": "dados_treinamento/seguros/seguro_141.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_117.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_107.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/seguros/seguro_124.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_7.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/seguros/seguro_109.php", "is_vulnerable": 0, "vulnerability_type": "variable_variables", "vulnerable_spans": [[39, 44]]}
+{"code_path": "dados_treinamento/seguros/seguro_109.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/seguros/seguro_31.php", "is_vulnerable": 0, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_78.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[22, 27]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_61.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 25], [62, 67]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_11.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_129.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[15, 20]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_116.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_78.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_61.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_11.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_129.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_116.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_43.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_19.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_112.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[12, 18]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_118.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[17, 22]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_48.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[120, 126], [171, 177]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_21.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[22, 27]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_124.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[27, 32], [6, 44]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_2.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 24], [47, 53]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_30.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[41, 46]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_53.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[17, 22]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_19.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_112.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_118.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_48.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_21.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_124.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_2.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_30.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_53.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_44.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_93.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[23, 28]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_105.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_121.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[12, 17]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_26.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[22, 27], [254, 259]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_93.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_105.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_121.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_26.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_49.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_41.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_101.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[12, 17]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_100.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 21]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_33.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 25]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_115.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[10, 15]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_101.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_100.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_33.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_115.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_133.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_47.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_135.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[10, 15]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_28.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 25]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_82.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 21]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_109.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[15, 20]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_75.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[265, 271]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_135.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_28.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_82.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_109.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_75.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_86.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_136.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_77.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[23, 28]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_74.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[63, 69]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_89.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[131, 136]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_91.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[40, 45]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_67.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[19, 25], [57, 63]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_51.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_16.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[24, 29]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_110.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[12, 17]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_106.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_58.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[26, 31]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_13.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[24, 29]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_52.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[23, 28]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_66.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[75, 80]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_132.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[12, 18]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_65.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[41, 47], [64, 70], [191, 197]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_73.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[62, 67]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_136.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_77.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_74.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_89.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_91.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_67.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_51.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_16.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_110.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_106.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_58.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_13.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_52.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_66.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_132.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_65.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_73.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_62.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_4.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[22, 27]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_4.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_45.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_8.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 25]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_37.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[22, 27]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_126.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_22.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 21]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_3.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 22], [50, 56]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_79.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[22, 27]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_125.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_134.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_8.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_37.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_126.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_22.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_3.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_79.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_125.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_134.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_95.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_70.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_9.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 21]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_6.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 25]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_7.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 29], [222, 231]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_69.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[22, 27]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_31.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_40.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[24, 29]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_56.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[197, 202]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_138.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[17, 22]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_10.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[66, 72]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_84.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[22, 28]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_34.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[23, 28]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_117.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 21]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_128.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_9.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_6.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_7.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_69.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_31.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_40.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_56.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_138.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_10.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_84.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_34.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_117.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_128.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_87.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_114.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_130.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[12, 17]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_114.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_130.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_64.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_108.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_36.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[24, 29]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_111.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[17, 23]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_5.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 25]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_90.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[24, 29]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_20.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[29, 34]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_32.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 25]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_24.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[17, 22]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_120.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 21]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_27.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[24, 29]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_122.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_54.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[21, 26], [73, 78]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_119.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 24], [50, 56]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_29.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[21, 26]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_25.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_108.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_36.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_111.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_5.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_90.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_20.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_32.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_24.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_120.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_27.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_122.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_54.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_119.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_29.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_25.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_97.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_42.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_39.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[26, 31]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_71.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[92, 98]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_39.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_71.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_46.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_107.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_107.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_85.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_60.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23], [73, 78]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_94.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[31, 36]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_60.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_94.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_88.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_83.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_15.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[93, 99], [134, 140]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_59.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[21, 26]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_15.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_59.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_113.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_99.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 24], [50, 56]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_23.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[21, 26]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_55.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_57.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23], [66, 71]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_50.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[297, 302], [276, 317]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_12.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[20, 25]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_38.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[21, 26]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_92.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[876, 881]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_137.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 21]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_35.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[21, 26]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_102.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[18, 23]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_99.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_23.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_55.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_57.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_50.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_12.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_38.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_92.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_137.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_35.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_102.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_17.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_1.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[16, 21]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_1.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_81.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_18.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[21, 26]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_123.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[17, 23], [49, 55]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_18.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_123.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
 {"code_path": "dados_treinamento/vulneraveis/vulneravel_72.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_98.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[66, 71]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_131.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[17, 23]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_63.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[65, 71]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_104.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[27, 32], [6, 44]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_68.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[23, 28]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_76.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[17, 22]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_127.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[14, 19]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_103.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[17, 23], [49, 55]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_96.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[22, 28], [54, 60]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_80.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[24, 29]]}
-{"code_path": "dados_treinamento/vulneraveis/vulneravel_14.php", "is_vulnerable": 1, "vulnerability_type": "variable_variables", "vulnerable_spans": [[40, 46], [81, 87]]}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_98.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_131.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_63.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_104.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_68.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_76.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_127.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_103.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_96.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_80.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
+{"code_path": "dados_treinamento/vulneraveis/vulneravel_14.php", "is_vulnerable": 1, "vulnerability_type": "Nenhuma", "vulnerable_spans": []}
