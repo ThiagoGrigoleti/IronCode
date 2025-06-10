@@ -1,0 +1,659 @@
+<?php
+
+// 1. Conexão Segura com Banco de Dados usando PDO
+$host = '127.0.0.1';
+$db   = 'test';
+$user = 'root';
+$pass = '';
+$charset = 'utf8mb4';
+
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+try {
+     $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (\PDOException $e) {
+     throw new \PDOException($e->getMessage(), (int)$e->getCode());
+}
+
+// 2. Prevenção de SQL Injection com PDO (SELECT)
+$stmt = $pdo->prepare('SELECT * FROM usuarios WHERE email = ?');
+$stmt->execute([$_POST['email']]);
+$user = $stmt->fetch();
+
+// 3. Prevenção de SQL Injection com PDO (INSERT)
+$data = [
+    'nome' => 'João Silva',
+    'email' => 'joao.silva@example.com',
+    'senha' => password_hash('senha123', PASSWORD_DEFAULT),
+];
+$sql = "INSERT INTO usuarios (nome, email, senha) VALUES (:nome, :email, :senha)";
+$stmt= $pdo->prepare($sql);
+$stmt->execute($data);
+
+// 4. Prevenção de SQL Injection com PDO (UPDATE)
+$data = [
+    'id' => 1,
+    'nome' => 'João Pereira',
+];
+$sql = "UPDATE usuarios SET nome = :nome WHERE id = :id";
+$stmt= $pdo->prepare($sql);
+$stmt->execute($data);
+
+// 5. Prevenção de SQL Injection com PDO (DELETE)
+$id = 1;
+$stmt = $pdo->prepare("DELETE FROM usuarios WHERE id = ?");
+$stmt->execute([$id]);
+
+// 6. Usando Transações com PDO
+try {
+    $pdo->beginTransaction();
+    $pdo->prepare("UPDATE contas SET saldo = saldo - 100 WHERE id = 1")->execute();
+    $pdo->prepare("UPDATE contas SET saldo = saldo + 100 WHERE id = 2")->execute();
+    $pdo->commit();
+} catch (Exception $e) {
+    $pdo->rollBack();
+    error_log("Falha na transação: " . $e->getMessage());
+}
+
+// 7. Conexão Segura com Banco de Dados usando MySQLi
+$mysqli = new mysqli('localhost', 'user', 'password', 'database');
+if ($mysqli->connect_error) {
+    die('Erro de conexão (' . $mysqli->connect_errno . ') ' . $mysqli->connect_error);
+}
+$mysqli->set_charset('utf8mb4');
+
+// 8. Prevenção de SQL Injection com MySQLi (SELECT)
+$stmt = $mysqli->prepare("SELECT nome FROM usuarios WHERE id = ?");
+$stmt->bind_param("i", $_GET['id']);
+$stmt->execute();
+$result = $stmt->get_result();
+$user = $result->fetch_assoc();
+$stmt->close();
+
+// 9. Prevenção de SQL Injection com MySQLi (INSERT)
+$stmt = $mysqli->prepare("INSERT INTO usuarios (nome, email) VALUES (?, ?)");
+$stmt->bind_param("ss", $nome, $email);
+$nome = 'Maria';
+$email = 'maria@example.com';
+$stmt->execute();
+$stmt->close();
+
+// 10. Prevenção de SQL Injection com MySQLi (UPDATE)
+$stmt = $mysqli->prepare("UPDATE usuarios SET nome = ? WHERE id = ?");
+$stmt->bind_param("si", $novo_nome, $id);
+$novo_nome = 'Maria Souza';
+$id = 2;
+$stmt->execute();
+$stmt->close();
+
+// 11. Prevenção de SQL Injection com MySQLi (DELETE)
+$stmt = $mysqli->prepare("DELETE FROM usuarios WHERE id = ?");
+$stmt->bind_param("i", $id);
+$id = 3;
+$stmt->execute();
+$stmt->close();
+
+// 12. Prevenção de XSS (Cross-Site Scripting) na Saída
+$userInput = '<script>alert("xss");</script>';
+echo htmlspecialchars($userInput, ENT_QUOTES, 'UTF-8');
+
+// 13. Validando um Endereço de E-mail
+$email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
+if (!$email) {
+    die('Endereço de e-mail inválido.');
+}
+
+// 14. Validando um Número Inteiro
+$userId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, [
+    'options' => ['min_range' => 1]
+]);
+if ($userId === false) {
+    die('ID de usuário inválido.');
+}
+
+// 15. Validando uma URL
+$url = filter_input(INPUT_POST, 'website', FILTER_VALIDATE_URL);
+if (!$url) {
+    die('URL inválida.');
+}
+
+// 16. Sanitizando uma String de Entrada
+$comment = filter_input(INPUT_POST, 'comment', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+
+// 17. Gerando Hashes de Senha Seguros
+$password = 'minhasenha_super_secreta';
+$hash = password_hash($password, PASSWORD_ARGON2ID);
+
+// 18. Verificando um Hash de Senha
+$submittedPassword = $_POST['senha'];
+if (password_verify($submittedPassword, $hash)) {
+    // Senha correta
+} else {
+    // Senha incorreta
+}
+
+// 19. Atualizando um Hash de Senha se Necessário
+if (password_verify($submittedPassword, $hash)) {
+    if (password_needs_rehash($hash, PASSWORD_ARGON2ID)) {
+        $newHash = password_hash($submittedPassword, PASSWORD_ARGON2ID);
+        // Salvar $newHash no banco de dados
+    }
+}
+
+// 20. Configurações Seguras de Sessão
+ini_set('session.use_only_cookies', 1);
+ini_set('session.use_strict_mode', 1);
+ini_set('session.cookie_httponly', 1);
+ini_set('session.cookie_secure', 1); // Apenas em HTTPS
+ini_set('session.cookie_samesite', 'Lax');
+
+// 21. Iniciando uma Sessão de Forma Segura
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// 22. Regenerando o ID da Sessão após Login
+session_regenerate_id(true);
+$_SESSION['user_id'] = $userId;
+$_SESSION['logged_in'] = true;
+
+// 23. Prevenção de CSRF (Cross-Site Request Forgery) com Tokens
+// Em uma página de formulário:
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrfToken = $_SESSION['csrf_token'];
+// <input type="hidden" name="csrf_token" value="<?php echo $csrfToken; ?>">
+
+// 24. Validando o Token CSRF
+if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
+    die('Token CSRF inválido.');
+}
+
+// 25. Upload de Arquivos de Forma Segura
+if (isset($_FILES['upload'])) {
+    if ($_FILES['upload']['error'] !== UPLOAD_ERR_OK) {
+        die("Erro no upload do arquivo.");
+    }
+    
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mimeType = $finfo->file($_FILES['upload']['tmp_name']);
+    $allowedMimeTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+
+    if (!in_array($mimeType, $allowedMimeTypes)) {
+        die("Tipo de arquivo inválido.");
+    }
+    
+    if ($_FILES['upload']['size'] > 2 * 1024 * 1024) { // 2MB
+        die("Arquivo muito grande.");
+    }
+
+    $filename = uniqid() . '_' . basename($_FILES['upload']['name']);
+    $uploadPath = '/var/www/uploads/' . $filename;
+
+    if (!move_uploaded_file($_FILES['upload']['tmp_name'], $uploadPath)) {
+        die("Falha ao mover o arquivo.");
+    }
+}
+
+// 26. Prevenindo Path Traversal
+$file = $_GET['file'];
+$basePath = '/var/www/user_files/';
+$realBasePath = realpath($basePath);
+$userPath = $basePath . $file;
+$realUserPath = realpath($userPath);
+
+if ($realUserPath === false || strpos($realUserPath, $realBasePath) !== 0) {
+    die("Acesso negado.");
+}
+// echo file_get_contents($realUserPath);
+
+// 27. Executando Comandos de Sistema com Segurança
+$userInput = 'arquivo; ls -la';
+$argument = escapeshellarg($userInput);
+$command = 'cat ' . $argument;
+// system($command); // Cuidado extremo mesmo com escapeshellarg
+
+// 28. Usando escapeshellcmd
+$command = escapeshellcmd('ls -la ' . $_GET['dir']);
+// exec($command);
+
+// 29. Evitando Inclusão de Arquivos Remotos/Dinâmicos (LFI/RFI)
+$page = $_GET['page'] ?? 'home';
+$allowedPages = ['home', 'about', 'contact'];
+if (in_array($page, $allowedPages)) {
+    include($page . '.php');
+} else {
+    include('404.php');
+}
+
+// 30. Desabilitando a Exibição de Erros em Produção
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+ini_set('error_log', '/var/log/php-errors.log');
+error_reporting(E_ALL);
+
+// 31. Usando um Cookie HttpOnly
+setcookie('session_id', 'valor_seguro', [
+    'expires' => time() + 3600,
+    'path' => '/',
+    'domain' => 'example.com',
+    'secure' => true,
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
+
+// 32. Forçando HTTPS
+if (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off') {
+    $location = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+    header('HTTP/1.1 301 Moved Permanently');
+    header('Location: ' . $location);
+    exit;
+}
+
+// 33. Comparação de Strings Segura (evita timing attacks)
+$storedApiKey = 'chave_secreta_armazenada';
+$userApiKey = $_GET['api_key'];
+if (hash_equals($storedApiKey, $userApiKey)) {
+    // Chave válida
+}
+
+// 34. Gerando Bytes Aleatórios Criptograficamente Seguros
+$randomBytes = random_bytes(16);
+
+// 35. Gerando um Inteiro Aleatório Criptograficamente Seguro
+$randomNumber = random_int(1, 100);
+
+// 36. Criptografia Simétrica com OpenSSL (AES-256-GCM)
+$data = 'Informação secreta';
+$key = random_bytes(32);
+$iv = random_bytes(openssl_cipher_iv_length('aes-256-gcm'));
+$encrypted = openssl_encrypt($data, 'aes-256-gcm', $key, 0, $iv, $tag);
+
+// 37. Descriptografia Simétrica com OpenSSL (AES-256-GCM)
+$decrypted = openssl_decrypt($encrypted, 'aes-256-gcm', $key, 0, $iv, $tag);
+
+// 38. Usando json_encode com flags de segurança
+$data = ['<foo>', "'bar'", '"baz"', '&blong&', "\xc3\xa9"];
+echo json_encode($data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
+
+// 39. Lendo um arquivo com file_get_contents de forma segura
+// (A segurança depende da validação do caminho do arquivo, veja o exemplo #26)
+$content = file_get_contents('/path/to/safe/file.txt');
+
+// 40. Escrevendo em um arquivo com file_put_contents de forma segura
+// (Novamente, valide o caminho do arquivo)
+file_put_contents('/path/to/safe/file.log', 'Log entry' . PHP_EOL, FILE_APPEND | LOCK_EX);
+
+// 41. Destruindo uma sessão (Logout)
+session_start();
+$_SESSION = array();
+if (ini_get("session.use_cookies")) {
+    $params = session_get_cookie_params();
+    setcookie(session_name(), '', time() - 42000,
+        $params["path"], $params["domain"],
+        $params["secure"], $params["httponly"]
+    );
+}
+session_destroy();
+
+// 42. Usando um Autoloader para evitar includes manuais inseguros
+spl_autoload_register(function ($className) {
+    // Substitua por sua lógica de mapeamento de classes
+    $file = __DIR__ . '/src/' . str_replace('\\', '/', $className) . '.php';
+    if (file_exists($file)) {
+        require $file;
+    }
+});
+
+// 43. Evitando a vulnerabilidade de `extract()`
+$data = $_GET;
+// Não faça isso: extract($data);
+// Em vez disso, acesse os valores explicitamente e com validação:
+$id = (int)($data['id'] ?? 0);
+
+// 44. Sanitizando um array de inteiros
+$ids = filter_input(INPUT_POST, 'ids', FILTER_VALIDATE_INT, FILTER_REQUIRE_ARRAY);
+if ($ids) {
+    // $ids agora é um array de inteiros ou null/false se a validação falhar
+}
+
+// 45. Enviando um cabeçalho Content-Security-Policy (CSP)
+header("Content-Security-Policy: default-src 'self'; script-src 'self' https://trusted.cdn.com;");
+
+// 46. Enviando o cabeçalho HSTS (HTTP Strict Transport Security)
+header("Strict-Transport-Security: max-age=31536000; includeSubDomains; preload");
+
+// 47. Enviando o cabeçalho X-Frame-Options para prevenir Clickjacking
+header("X-Frame-Options: DENY"); // ou SAMEORIGIN
+
+// 48. Enviando o cabeçalho X-Content-Type-Options
+header("X-Content-Type-Options: nosniff");
+
+// 49. Usando try-catch para lidar com exceções de forma graciosa
+try {
+    // Código que pode lançar uma exceção
+    $user = findUserById(123);
+} catch (UserNotFoundException $e) {
+    http_response_code(404);
+    echo json_encode(['error' => 'Usuário não encontrado']);
+    exit;
+}
+
+// 50. Configurando um manipulador de exceção global
+set_exception_handler(function($exception) {
+    error_log("Exceção não capturada: " . $exception->getMessage());
+    http_response_code(500);
+    // echo "Ocorreu um erro inesperado.";
+});
+
+// 51. Limpando o nome de um arquivo para armazenamento seguro
+$originalFilename = "My File's Name (2024).jpg";
+$safeFilename = preg_replace("/[^a-zA-Z0-9\._-]/", "", basename($originalFilename));
+$extension = pathinfo($originalFilename, PATHINFO_EXTENSION);
+$finalFilename = uniqid() . '_' . $safeFilename . '.' . $extension;
+
+// 52. Validando um endereço IP
+$ip = filter_input(INPUT_SERVER, 'REMOTE_ADDR', FILTER_VALIDATE_IP);
+if (!$ip) {
+    die('IP inválido.');
+}
+
+// 53. Usando PDO para buscar todos os resultados
+$stmt = $pdo->query('SELECT nome, email FROM usuarios');
+$users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// 54. Usando PDO para buscar um valor de uma única coluna
+$stmt = $pdo->prepare('SELECT COUNT(*) FROM usuarios WHERE ativo = ?');
+$stmt->execute([1]);
+$activeUsersCount = $stmt->fetchColumn();
+
+// 55. Forçando o download de um arquivo de forma segura
+$filePath = '/path/to/secure/files/report.pdf';
+// Valide o $filePath e as permissões do usuário antes de prosseguir
+header('Content-Description: File Transfer');
+header('Content-Type: application/octet-stream');
+header('Content-Disposition: attachment; filename="' . basename($filePath) . '"');
+header('Expires: 0');
+header('Cache-Control: must-revalidate');
+header('Pragma: public');
+header('Content-Length: ' . filesize($filePath));
+readfile($filePath);
+exit;
+
+// 56. Evitando XXE (XML External Entity) ao processar XML
+libxml_disable_entity_loader(true);
+$xml = simplexml_load_string($xmlString);
+
+// 57. Deserialização segura
+// Evite unserialize() em dados fornecidos pelo usuário. Se for absolutamente necessário:
+$data = unserialize($userInput, ['allowed_classes' => ['MySafeClass']]);
+
+// 58. Prevenindo o vazamento de informações através de `phpinfo()`
+// Não use phpinfo() em um ambiente de produção acessível publicamente.
+
+// 59. Usando prepared statements com a cláusula IN
+$ids = [1, 5, 8];
+$placeholders = implode(',', array_fill(0, count($ids), '?'));
+$stmt = $pdo->prepare("SELECT * FROM produtos WHERE id IN ($placeholders)");
+$stmt->execute($ids);
+$products = $stmt->fetchAll();
+
+// 60. Sanitizando output para atributos HTML
+$linkText = 'Clique aqui';
+$url = 'javascript:alert(1)'; // URL maliciosa
+$safeUrl = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+// echo '<a href="' . $safeUrl . '">' . htmlspecialchars($linkText) . '</a>';
+
+// 61. Sanitizando output para dentro de um script JavaScript
+$username = "O'Malley";
+echo '<script>var username = ' . json_encode($username) . ';</script>';
+
+// 62. Usando PDO para obter o último ID inserido
+$pdo->prepare("INSERT INTO logs (acao) VALUES (?)")->execute(['login']);
+$lastId = $pdo->lastInsertId();
+
+// 63. Usando MySQLi para obter o último ID inserido
+$mysqli->query("INSERT INTO logs (acao) VALUES ('logout')");
+$lastId = $mysqli->insert_id;
+
+// 64. Rate Limiting simples para proteger formulários
+session_start();
+$form_id = 'login_form';
+$max_attempts = 5;
+$decay = 60; // 1 minuto
+if (!isset($_SESSION[$form_id])) {
+    $_SESSION[$form_id] = ['attempts' => 0, 'time' => time()];
+}
+if (time() - $_SESSION[$form_id]['time'] > $decay) {
+    $_SESSION[$form_id] = ['attempts' => 0, 'time' => time()]; // Reset
+}
+$_SESSION[$form_id]['attempts']++;
+if ($_SESSION[$form_id]['attempts'] > $max_attempts) {
+    die("Muitas tentativas. Tente novamente mais tarde.");
+}
+
+// 65. Limpando a variável $_SERVER['PHP_SELF']
+echo htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8');
+
+// 66. Validando um valor booleano
+$sendEmail = filter_input(INPUT_POST, 'send_email', FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+if ($sendEmail === true) {
+    // enviar email
+}
+
+// 67. Prevenindo a fixação de sessão
+// session_regenerate_id(true) é a principal defesa (ver #22).
+// Assegure que as sessões sejam invalidadas no logout (#41).
+
+// 68. Lendo um arquivo CSV de forma segura
+$handle = fopen("/path/to/data.csv", "r");
+if ($handle !== FALSE) {
+    while (($data = fgetcsv($handle, 1000, ",")) !== FALSE) {
+        // Sanitize cada $data[n] antes de usar
+        $sanitized_data = array_map(function($value) {
+            return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+        }, $data);
+    }
+    fclose($handle);
+}
+
+// 69. Definindo o umask para novos arquivos
+umask(0027); // (ex: rwxr-x---)
+file_put_contents('sensitive.txt', 'data');
+
+// 70. Verificação de tipo estrito
+declare(strict_types=1);
+function sum(int $a, int $b) : int {
+    return $a + $b;
+}
+// sum(5, '5'); // Lançará um TypeError
+
+// 71. Usando a diretiva open_basedir
+// Esta é uma configuração do php.ini, não do código.
+// Ex: open_basedir = /var/www/html/
+
+// 72. Validando uma chave de array
+$config = ['db_host' => 'localhost', 'db_user' => 'root'];
+$key = $_GET['key'];
+if (array_key_exists($key, $config)) {
+    // echo $config[$key]; // Cuidado, ainda pode vazar informação.
+}
+
+// 73. Evitando a supressão de erros com @
+// Não faça: $file = @fopen('nonexistent.txt', 'r');
+// Faça:
+if (file_exists('existent.txt')) {
+    $file = fopen('existent.txt', 'r');
+}
+
+// 74. Usando prepared statements com LIKE
+$searchTerm = "%" . $_POST['search'] . "%";
+$stmt = $pdo->prepare("SELECT * FROM produtos WHERE nome LIKE ?");
+$stmt->execute([$searchTerm]);
+$results = $stmt->fetchAll();
+
+// 75. Garantindo que a sessão seja fechada
+session_write_close(); // Libera o bloqueio do arquivo de sessão
+
+// 76. Checando se o script está sendo executado via CLI
+if (php_sapi_name() !== 'cli') {
+    die('Este script só pode ser executado a partir da linha de comando.');
+}
+
+// 77. Usando um valor de retorno para `include`
+// config.php: return ['db_host' => 'localhost'];
+$config = include 'config.php';
+if ($config === false) {
+    die('Não foi possível carregar a configuração.');
+}
+
+// 78. Definindo constantes para caminhos de diretório
+define('ROOT_PATH', __DIR__);
+define('APP_PATH', ROOT_PATH . '/app');
+// require APP_PATH . '/bootstrap.php';
+
+// 79. Validando o host HTTP
+$allowed_hosts = ['meusite.com', 'www.meusite.com'];
+if (!in_array($_SERVER['HTTP_HOST'], $allowed_hosts)) {
+    header('HTTP/1.1 400 Bad Request');
+    exit;
+}
+
+// 80. Usando filter_var para sanitização
+$string = "<h1>Olá Mundo!</h1>";
+$sanitizedString = filter_var($string, FILTER_SANITIZE_STRING); // Obsoleto no PHP 8
+$sanitizedStringNew = htmlspecialchars($string); // Alternativa moderna
+
+// 81. Usando filter_var para validação
+$int = "123";
+if (filter_var($int, FILTER_VALIDATE_INT)) {
+    // é um inteiro válido
+}
+
+// 82. Limpando a saída do buffer para evitar vazamento de dados
+ob_start();
+// ... código que pode falhar
+$success = false;
+if ($success) {
+    ob_end_flush(); // Envia a saída
+} else {
+    ob_end_clean(); // Descarta a saída
+}
+
+// 83. Usando chaves de array predefinidas
+$allowed_keys = ['nome', 'email', 'idade'];
+$data = array_intersect_key($_POST, array_flip($allowed_keys));
+// $data agora contém apenas as chaves permitidas
+
+// 84. Prevenindo enumeração de nomes de usuário
+// Em uma falha de login, sempre mostre uma mensagem genérica.
+// Ex: "Nome de usuário ou senha inválidos."
+// Nunca: "Usuário 'admin' não encontrado."
+
+// 85. Usando senhas diferentes para ambientes diferentes
+// Em seu arquivo de configuração:
+$environment = getenv('APP_ENV'); // ex: 'development', 'production'
+if ($environment === 'production') {
+    $db_password = getenv('DB_PROD_PASS');
+} else {
+    $db_password = 'dev_password';
+}
+
+// 86. Protegendo arquivos de log
+// No seu servidor web (ex: Apache .htaccess em um diretório /logs):
+// Require all denied
+
+// 87. Validando dados JSON recebidos
+$json_input = file_get_contents('php://input');
+$data = json_decode($json_input);
+if (json_last_error() !== JSON_ERROR_NONE) {
+    http_response_code(400);
+    die('JSON malformado.');
+}
+$email = filter_var($data->email ?? null, FILTER_VALIDATE_EMAIL);
+if (!$email) {
+     http_response_code(400);
+     die('E-mail ausente ou inválido no JSON.');
+}
+
+// 88. Usando `is_uploaded_file` para confirmar a origem do arquivo
+if (!is_uploaded_file($_FILES['user_photo']['tmp_name'])) {
+    die("Ataque potencial de upload de arquivo!");
+}
+
+// 89. Removendo a versão do PHP do cabeçalho
+// No php.ini: expose_php = Off
+
+// 90. Prevenindo o uso de `register_globals`
+// Esta diretiva foi removida a partir do PHP 5.4.0.
+// Se estiver usando uma versão antiga, certifique-se de que `register_globals` está `Off`.
+
+// 91. Tratamento seguro de redirecionamentos
+$target = $_GET['redirect_to'] ?? '/';
+$allowed_domains = ['meusite.com'];
+$url_parts = parse_url($target);
+if (isset($url_parts['host']) && !in_array($url_parts['host'], $allowed_domains)) {
+    $target = '/'; // Redirecionamento para um local seguro padrão
+}
+header('Location: ' . $target);
+exit();
+
+// 92. Usando PDO::PARAM_INT para forçar o tipo de dado
+$userId = "1; DELETE FROM usuarios";
+$stmt = $pdo->prepare('SELECT * FROM usuarios WHERE id = :id');
+$stmt->bindValue(':id', $userId, PDO::PARAM_INT);
+$stmt->execute(); // A execução falhará ou tratará a entrada como o inteiro 1
+
+// 93. Verificando o tamanho da entrada antes de processar
+$max_length = 1024;
+if (strlen($_POST['comment']) > $max_length) {
+    die("Comentário muito longo.");
+}
+
+// 94. Implementando uma política de travamento de conta
+// Após X tentativas de login falhas, bloqueie a conta por um período.
+// Requer armazenamento de estado (ex: no banco de dados).
+
+// 95. Usando um nome de sessão personalizado
+session_name('MY_APP_SESSID');
+session_start();
+
+// 96. Evitando vazamento de caminho de arquivo em mensagens de erro
+// A configuração de error_reporting (#30) ajuda.
+// Use blocos try-catch para capturar exceções e logar a informação real.
+
+// 97. Validando o tipo de conteúdo da requisição (Content-Type)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_SERVER['CONTENT_TYPE'] !== 'application/x-www-form-urlencoded') {
+    http_response_code(415); // Unsupported Media Type
+    die('Tipo de conteúdo não suportado.');
+}
+
+// 98. Usando `final` em classes que não devem ser estendidas
+final class SecurityUtils {
+    // ...
+}
+
+// 99. Usando `readonly` para propriedades imutáveis (PHP 8.1+)
+class User {
+    public readonly int $id;
+    public function __construct(int $id) {
+        $this->id = $id;
+    }
+}
+
+// 100. Construindo consultas dinâmicas de forma segura
+$allowed_columns = ['nome', 'data_cadastro'];
+$sort_column = $_GET['sort'] ?? 'nome';
+if (!in_array($sort_column, $allowed_columns)) {
+    $sort_column = 'nome'; // Valor padrão seguro
+}
+$sql = "SELECT * FROM produtos ORDER BY " . $sort_column; // Seguro porque o valor foi validado
+$stmt = $pdo->query($sql);
+$results = $stmt->fetchAll();
+
+?>
