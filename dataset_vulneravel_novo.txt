@@ -1,0 +1,383 @@
+
+<?php
+$username = $_POST['username'];
+$password = $_POST['password'];
+$query = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
+$result = mysqli_query($conn, $query);
+?>
+
+
+
+<?php
+$search = $_GET['search'];
+$query = "SELECT * FROM products WHERE name LIKE '%$search%'";
+$result = mysqli_query($conn, $query);
+?>
+
+
+
+<?php
+$id = $_GET['id'];
+$query = "SELECT * FROM articles WHERE id = $id";
+$result = mysqli_query($conn, $query);
+?>
+
+
+
+<?php
+$category = $_GET['category'];
+$query = "SELECT name, price FROM items WHERE category = '$category'";
+$result = mysqli_query($conn, $query);
+?>
+
+
+
+<?php
+$user_id = $_POST['user_id'];
+$new_email = $_POST['email'];
+$query = "UPDATE users SET email = '$new_email' WHERE id = $user_id";
+mysqli_query($conn, $query);
+?>
+
+
+
+<?php
+echo "Bem-vindo, " . $_GET['username'];
+?>
+
+    alert('XSS')
+</script>`.
+
+
+<?php
+$data = $_GET['data'];
+unserialize($data);
+?>
+
+
+
+<?php
+$file = $_GET['file'];
+include("pages/$file.php");
+?>
+
+
+
+<?php
+$page = $_GET['page'];
+include($page);
+?>
+
+
+
+<?php
+$sort = $_GET['sort'];
+$query = "SELECT * FROM products ORDER BY $sort";
+$result = mysqli_query($conn, $query);
+?>
+
+
+
+<?php
+$input = $_GET['input'];
+exec("echo $input > log.txt");
+?>
+
+
+
+<?php
+$id = $_GET['id'];
+$query = "SELECT title FROM news WHERE id = '$id'";
+$result = mysqli_query($conn, $query);
+if (!$result) die(mysqli_error($conn));
+?>
+
+
+
+<?php
+$comment = $_POST['comment'];
+mysqli_query($conn, "INSERT INTO comments (text) VALUES ('$comment')");
+?>
+
+    alert(document.cookie)
+</script>`.
+
+
+<?php
+$id = $_POST['id'];
+$query = "DELETE FROM posts WHERE id = $id";
+mysqli_query($conn, $query);
+?>
+
+
+
+<?php
+move_uploaded_file($_FILES['file']['tmp_name'], "uploads/" . $_FILES['file']['name']);
+?>
+
+
+
+<?php
+$user = $_GET['user'];
+$query = "SELECT * FROM profiles WHERE user_id = (SELECT id FROM users WHERE username = '$user')";
+$result = mysqli_query($conn, $query);
+?>
+
+
+
+<?php
+if ($_GET['debug'] == 'true') {
+    readfile('config.php');
+}
+?>
+
+
+
+<?php
+$path = $_GET['path'];
+system("ls $path");
+?>
+
+
+
+<?php
+$search = $_GET['q'];
+$query = "SELECT * FROM items WHERE CONCAT(name, description) LIKE '%$search%'";
+$result = mysqli_query($conn, $query);
+?>
+
+
+
+<?php
+session_id($_GET['session']);
+session_start();
+?>
+
+
+
+
+<?php
+
+$date = $_GET['date'];
+$query = "SELECT * FROM events WHERE event_date = '$date'";
+$result = mysqli_query($conn, $query);
+
+
+
+echo "Resultados para: " . $_GET['query'];
+
+
+
+$command = $_GET['cmd'];
+shell_exec("ping $command");
+
+
+
+$username = $_POST['username'];
+$password = md5($_POST['password']);
+$query = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
+$result = mysqli_query($conn, $query);
+
+
+
+$query = "SELECT comment FROM comments";
+$result = mysqli_query($conn, $query);
+while ($row = mysqli_fetch_assoc($result)) {
+    echo $row['comment'];
+}
+
+
+
+$file = $_GET['template'];
+include($file);
+
+
+
+$page = $_GET['page'];
+$offset = $page * 10;
+$query = "SELECT * FROM posts LIMIT 10 OFFSET $offset";
+$result = mysqli_query($conn, $query);
+
+
+
+$target = "uploads/" . $_FILES['file']['name'];
+move_uploaded_file($_FILES['file']['tmp_name'], $target);
+
+
+
+$ip = $_GET['ip'];
+system("traceroute $ip");
+
+
+
+$name = $_POST['name'];
+$query = "INSERT INTO users (name) VALUES ('$name')";
+mysqli_query($conn, $query);
+
+
+
+$redirect = $_GET['url'];
+header("Location: $redirect");
+
+
+
+if ($_GET['info'] == 'true') {
+    phpinfo();
+}
+
+
+
+$term = $_GET['term'];
+$query = "SELECT * FROM products WHERE description LIKE '%$term%'";
+$result = mysqli_query($conn, $query);
+
+
+
+$role = $_COOKIE['role'];
+if ($role == 'admin') {
+    echo "Acesso administrativo concedido";
+}
+
+
+
+$code = $_GET['code'];
+eval($code);
+
+
+
+$group = $_GET['group'];
+$query = "SELECT * FROM sales GROUP BY $group";
+$result = mysqli_query($conn, $query);
+
+
+
+$feedback = $_POST['feedback'];
+echo "Obrigado pelo feedback: $feedback";
+
+
+
+$limit = $_GET['limit'];
+$query = "SELECT * FROM articles LIMIT $limit";
+$result = mysqli_query($conn, $query);
+
+
+
+$module = $_GET['module'];
+include("modules/$module.php");
+
+
+
+$host = $_GET['host'];
+passthru("nslookup $host");
+
+
+
+$keyword = $_GET['keyword'];
+$query = "SELECT * FROM items WHERE name = '$keyword' OR description = '$keyword'";
+$result = mysqli_query($conn, $query);
+
+
+
+$bio = $_POST['bio'];
+mysqli_query($conn, "UPDATE users SET bio = '$bio' WHERE id = $user_id");
+
+
+
+$dir = $_GET['dir'];
+$output = `ls $dir`;
+echo $output;
+
+
+
+$id = $_GET['id'];
+$query = "SELECT IF(id = $id, name, 'Not found') FROM users";
+$result = mysqli_query($conn, $query);
+
+
+
+$filename = $_FILES['file']['name'];
+move_uploaded_file($_FILES['file']['tmp_name'], "uploads/$filename");
+
+
+
+$username = $_GET['username'];
+$query = "SELECT * FROM users WHERE EXISTS (SELECT 1 FROM profiles WHERE username = '$username')";
+$result = mysqli_query($conn, $query);
+
+
+
+$user = $_GET['user'];
+header("X-User: $user");
+
+
+
+$cmd = $_GET['cmd'];
+$process = proc_open($cmd, [], $pipes);
+
+
+
+$range = $_GET['range'];
+$query = "SELECT * FROM orders WHERE id BETWEEN $range";
+$result = mysqli_query($conn, $query);
+
+
+
+$file = $_GET['file'];
+readfile($file);
+
+
+
+$filter = $_GET['filter'];
+$query = "SELECT COUNT(*) FROM products WHERE category = '$filter'";
+$result = mysqli_query($conn, $query);
+
+
+
+$data = $_GET['data'];
+echo json_encode(['input' => $data]);
+
+
+
+$file = $_GET['file'];
+$handle = popen("cat $file", 'r');
+
+
+
+$column = $_GET['column'];
+$query = "SELECT DISTINCT $column FROM users";
+$result = mysqli_query($conn, $query);
+
+
+
+$path = $_GET['path'];
+$handle = fopen($path, 'r');
+
+
+
+$having = $_GET['having'];
+$query = "SELECT category, COUNT(*) FROM products GROUP BY category HAVING $having";
+$result = mysqli_query($conn, $query);
+
+
+
+$input = $_GET['input'];
+echo "<input value='$input'>";
+
+
+
+$arg = $_GET['arg'];
+$cmd = escapeshellcmd("ls $arg");
+system($cmd);
+
+
+
+$filter = $_GET['filter'];
+$query = "SELECT * FROM orders WHERE id IN (SELECT order_id FROM payments WHERE status = '$filter')";
+$result = mysqli_query($conn, $query);
+
+
+
+$dir = $_GET['dir'];
+if (is_dir($dir)) {
+    scandir($dir);
+}

@@ -1,0 +1,790 @@
+<?php
+
+
+$username = $_POST['username'] ?? '';
+$username_sanitized = filter_var($username, FILTER_SANITIZE_STRING, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH);
+
+if (strlen($username_sanitized) >= 3 && strlen($username_sanitized) <= 20 && preg_match('/^[a-zA-Z0-9_]+$/', $username_sanitized)) {
+    echo "Nome de usuário válido: " . htmlspecialchars($username_sanitized);
+} else {
+    echo "Nome de usuário inválido. Use apenas letras, números e sublinhados, entre 3 e 20 caracteres.";
+}
+?>
+
+<?php
+
+$target_dir = "uploads/";
+$max_file_size = 10 * 1024 * 1024;
+$allowed_mime = ['application/pdf'];
+$filename = uniqid('pdf_', true) . '.pdf';
+$target_file = $target_dir . $filename;
+
+if (isset($_FILES['file']) && $_FILES['file']['error'] === UPLOAD_ERR_OK) {
+
+    if ($_FILES['file']['size'] > $max_file_size) {
+        die("Arquivo muito grande. Máximo permitido: 10MB.");
+    }
+
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime_type = finfo_file($finfo, $_FILES['file']['tmp_name']);
+    finfo_close($finfo);
+    if (in_array($mime_type, $allowed_mime)) {
+        if (move_uploaded_file($_FILES['file']['tmp_name'], $target_file)) {
+            echo "Arquivo PDF carregado com sucesso: " . htmlspecialchars($filename);
+        } else {
+            echo "Erro ao mover o arquivo.";
+        }
+    } else {
+        echo "Apenas arquivos PDF são permitidos.";
+    }
+} else {
+    echo "Nenhum arquivo enviado ou erro no upload.";
+}
+?>
+
+<?php
+
+
+$mysqli = new mysqli("localhost", "user_seguro", getenv('DB_PASSWORD'), "mydb");
+if ($mysqli->connect_error) {
+    error_log("Erro de conexão: " . $mysqli->connect_error);
+    die("Erro interno. Tente novamente mais tarde.");
+}
+
+$email = $_POST['email'] ?? '';
+$stmt = $mysqli->prepare("SELECT id, username FROM users WHERE email = ?");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$result = $stmt->get_result();
+if ($user = $result->fetch_assoc()) {
+    echo "Usuário encontrado: " . htmlspecialchars($user['username']);
+} else {
+    echo "Nenhum usuário com esse e-mail.";
+}
+$stmt->close();
+$mysqli->close();
+?>
+
+<?php
+
+session_start();
+
+function generateSessionFingerprint()
+{
+    return hash('sha256', $_SERVER['HTTP_USER_AGENT'] . $_SERVER['REMOTE_ADDR']);
+}
+
+if (!isset($_SESSION['fingerprint'])) {
+    $_SESSION['fingerprint'] = generateSessionFingerprint();
+} elseif ($_SESSION['fingerprint'] !== generateSessionFingerprint()) {
+    session_unset();
+    session_destroy();
+    die("Sessão inválida: Fingerprint alterado.");
+}
+
+if (!isset($_SESSION['last_regeneration']) || time() - $_SESSION['last_regeneration'] > 300) {
+    session_regenerate_id(true);
+    $_SESSION['last_regeneration'] = time();
+}
+$_SESSION['user_id'] = 123;
+echo "Sessão segura ativa.";
+?>
+
+<?php
+
+session_start();
+
+function generateCsrfToken()
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function verifyCsrfToken($token)
+{
+    return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
+}
+
+$csrf_token = generateCsrfToken();
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $posted_token = $_POST['csrf_token'] ?? '';
+    if (!verifyCsrfToken($posted_token)) {
+        die("Falha na validação CSRF.");
+    }
+    echo "Formulário processado com sucesso.";
+}
+?>
+<!-- Exemplo de formulário -->
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token); ?>">
+    <input type="text" name="data">
+    <button type="submit">Enviar</button>
+</form>
+
+<?php
+
+$phone = $_POST['phone'] ?? '';
+
+$phone_sanitized = preg_replace('/[^0-9]/', '', $phone);
+
+if (preg_match('/^\d{10,11}$/', $phone_sanitized)) {
+    echo "Telefone válido: " . htmlspecialchars($phone_sanitized);
+} else {
+    echo "Telefone inválido. Deve conter 10 ou 11 dígitos.";
+}
+?>
+
+<?php
+
+$data = $_POST['sensitive_data'] ?? '';
+$encryption_key = hex2bin(getenv('ENCRYPTION_KEY'));
+$cipher = 'aes-256-gcm';
+$iv = random_bytes(12);
+
+$encrypted = openssl_encrypt($data, $cipher, $encryption_key, 0, $iv, $tag);
+
+$encrypted_package = base64_encode($iv . $tag . $encrypted);
+echo "Dados criptografados: " . $encrypted_package;
+
+$decoded = base64_decode($encrypted_package);
+$iv = substr($decoded, 0, 12);
+$tag = substr($decoded, 12, 16);
+$ciphertext = substr($decoded, 28);
+$decrypted = openssl_decrypt($ciphertext, $cipher, $encryption_key, 0, $iv, $tag);
+if ($decrypted !== false) {
+    echo "Dados descriptografados: " . htmlspecialchars($decrypted);
+} else {
+    echo "Erro na descriptografia.";
+}
+?>
+
+<?php
+
+session_start();
+$resource_id = $_GET['resource_id'] ?? 0;
+$user_id = $_SESSION['user_id'] ?? 0;
+$role = $_SESSION['role'] ?? 'guest';
+
+$pdo = new PDO('mysql:host=localhost;dbname=test', 'user', getenv('DB_PASSWORD'));
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+$stmt = $pdo->prepare("SELECT owner_id FROM resources WHERE id = :resource_id");
+$stmt->bindParam(':resource_id', $resource_id, PDO::PARAM_INT);
+$stmt->execute();
+$resource = $stmt->fetch();
+if ($resource && ($resource['owner_id'] == $user_id || $role === 'admin')) {
+    echo "Acesso concedido ao recurso.";
+} else {
+    http_response_code(403);
+    echo "Acesso negado.";
+}
+?>
+
+<?php
+
+$to = $_POST['email'] ?? '';
+$subject = $_POST['subject'] ?? '';
+$message = $_POST['message'] ?? '';
+
+$to = filter_var($to, FILTER_SANITIZE_EMAIL);
+$subject = filter_var($subject, FILTER_SANITIZE_STRING, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH);
+$message = filter_var($message, FILTER_SANITIZE_STRING, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH);
+
+if (filter_var($to, FILTER_VALIDATE_EMAIL)) {
+    $headers = "From: no-reply@example.com\r\n";
+    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+    if (mail($to, $subject, $message, $headers)) {
+        echo "E-mail enviado com sucesso.";
+    } else {
+        echo "Erro ao enviar o e-mail.";
+    }
+} else {
+    echo "Endereço de e-mail inválido.";
+}
+?>
+
+<?php
+
+
+ini_set('display_errors', 'Off');
+ini_set('log_errors', 'On');
+ini_set('error_log', '/var/log/php/secure_app_errors.log');
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_STRICT);
+
+set_error_handler(function ($errno, $errstr, $errfile, $errline) {
+    $log_message = sprintf(
+        "[%s] Erro %d: %s em %s na linha %d\n",
+        date('Y-m-d H:i:s'),
+        $errno,
+        $errstr,
+        $errfile,
+        $errline
+    );
+    error_log($log_message, 3, '/var/log/php/secure_app_errors.log');
+    return true;
+});
+
+try {
+    $result = 1 / 0;
+} catch (Throwable $e) {
+    error_log("Exceção capturada: " . $e->getMessage());
+    echo "Ocorreu um erro. Tente novamente mais tarde.";
+}
+?>
+
+<?php
+
+$url = $_POST['website'] ?? '';
+
+$url_sanitized = filter_var($url, FILTER_SANITIZE_URL);
+
+$allowed_domains = ['example.com', 'sub.example.com'];
+$parsed_url = parse_url($url_sanitized);
+if ($parsed_url && filter_var($url_sanitized, FILTER_VALIDATE_URL) && isset($parsed_url['host']) && in_array($parsed_url['host'], $allowed_domains)) {
+    echo "URL válida: " . htmlspecialchars($url_sanitized);
+} else {
+    echo "URL inválida ou domínio não permitido.";
+}
+?>
+
+<?php
+
+$password = $_POST['password'] ?? '';
+$hash = password_hash($password, PASSWORD_ARGON2ID, [
+    'memory_cost' => 1 << 17,
+    'time_cost' => 4,
+    'threads' => 2
+]);
+echo "Senha hasheada: " . $hash;
+
+$stored_hash = '$argon2id$v=19$m=131072,t=4,p=2$...';
+if (password_verify($password, $stored_hash)) {
+    echo "Senha correta.";
+} else {
+    echo "Senha incorreta.";
+}
+?>
+
+<?php
+
+libxml_disable_entity_loader(true);
+$xml_data = $_POST['xml_data'] ?? '';
+try {
+    $xml = simplexml_load_string($xml_data, 'SimpleXMLElement', LIBXML_NOENT | LIBXML_NOCDATA);
+    if ($xml !== false) {
+        echo "XML processado com segurança: " . htmlspecialchars($xml->asXML());
+    } else {
+        echo "Erro ao processar XML.";
+    }
+} catch (Exception $e) {
+    error_log("Erro ao processar XML: " . $e->getMessage());
+    echo "XML inválido.";
+}
+?>
+
+<?php
+
+session_start();
+$file_id = $_GET['file_id'] ?? 0;
+if (!is_numeric($file_id)) {
+    die("ID de arquivo inválido.");
+}
+$pdo = new PDO('mysql:host=localhost;dbname=test', 'user', getenv('DB_PASSWORD'));
+$stmt = $pdo->prepare("SELECT filename, user_id FROM files WHERE id = ?");
+$stmt->execute([$file_id]);
+$file = $stmt->fetch();
+if ($file && $file['user_id'] == $_SESSION['user_id']) {
+    $filepath = 'uploads/' . basename($file['filename']);
+    if (file_exists($filepath)) {
+        header('Content-Type: application/octet-stream');
+        header('Content-Disposition: attachment; filename="' . basename($file['filename']) . '"');
+        readfile($filepath);
+        exit;
+    } else {
+        echo "Arquivo não encontrado.";
+    }
+} else {
+    http_response_code(403);
+    echo "Acesso negado.";
+}
+?>
+
+<?php
+
+$date_str = $_POST['event_date'] ?? '';
+$date_obj = DateTime::createFromFormat('Y-m-d', $date_str);
+if ($date_obj && $date_obj->format('Y-m-d') === $date_str) {
+
+    $now = new DateTime();
+    if ($date_obj > $now) {
+        echo "Data válida e no futuro: " . htmlspecialchars($date_str);
+    } else {
+        echo "A data deve ser no futuro.";
+    }
+} else {
+    echo "Formato de data inválido (use AAAA-MM-DD).";
+}
+?>
+
+<?php
+
+session_start();
+$max_attempts = 5;
+$lockout_time = 900;
+$username = $_POST['username'] ?? '';
+$password = $_POST['password'] ?? '';
+
+if (!isset($_SESSION['login_attempts'])) {
+    $_SESSION['login_attempts'] = 0;
+    $_SESSION['lockout_time'] = 0;
+}
+
+if ($_SESSION['login_attempts'] >= $max_attempts && time() < $_SESSION['lockout_time']) {
+    die("Conta bloqueada. Tente novamente em " . ($_SESSION['lockout_time'] - time()) . " segundos.");
+}
+$pdo = new PDO('mysql:host=localhost;dbname=test', 'user', getenv('DB_PASSWORD'));
+$stmt = $pdo->prepare("SELECT password_hash FROM users WHERE username = ?");
+$stmt->execute([$username]);
+$user = $stmt->fetch();
+if ($user && password_verify($password, $user['password_hash'])) {
+    $_SESSION['login_attempts'] = 0;
+    $_SESSION['logged_in'] = true;
+    echo "Login bem-sucedido.";
+} else {
+    $_SESSION['login_attempts']++;
+    if ($_SESSION['login_attempts'] >= $max_attempts) {
+        $_SESSION['lockout_time'] = time() + $lockout_time;
+    }
+    echo "Credenciais inválidas. Tentativas restantes: " . ($max_attempts - $_SESSION['login_attempts']);
+}
+?>
+
+<?php
+
+$input_data = $_POST['form_data'] ?? [];
+$filters = [
+    'name' => FILTER_SANITIZE_STRING,
+    'email' => FILTER_SANITIZE_EMAIL,
+    'age' => [
+        'filter' => FILTER_SANITIZE_NUMBER_INT,
+        'options' => ['min_range' => 18, 'max_range' => 120]
+    ]
+];
+$sanitized_data = filter_var_array($input_data, $filters);
+
+if (isset($sanitized_data['email']) && !filter_var($sanitized_data['email'], FILTER_VALIDATE_EMAIL)) {
+    $sanitized_data['email'] = null;
+}
+echo "Dados sanitizados: <pre>" . htmlspecialchars(print_r($sanitized_data, true)) . "</pre>";
+?>
+
+<?php
+
+$redirect_url = $_GET['redirect'] ?? '';
+$allowed_domains = ['example.com', 'sub.example.com'];
+$parsed_url = parse_url($redirect_url);
+if ($parsed_url && isset($parsed_url['host']) && in_array($parsed_url['host'], $allowed_domains) && filter_var($redirect_url, FILTER_VALIDATE_URL)) {
+    header("Location: " . $redirect_url);
+    exit;
+} else {
+    header("Location: /safe_default_page.php");
+    exit;
+}
+?>
+
+<?php
+
+require 'vendor/autoload.php';
+
+use Firebase\JWT\JWT;
+
+$key = getenv('JWT_SECRET');
+$payload = [
+    'iss' => 'example.com',
+    'sub' => 123,
+    'iat' => time(),
+    'exp' => time() + 3600
+];
+$jwt = JWT::encode($payload, $key, 'HS256');
+echo "Token JWT gerado: " . $jwt;
+
+try {
+    $decoded = JWT::decode($jwt, $key, ['HS256']);
+    echo "Token válido. Usuário ID: " . $decoded->sub;
+} catch (Exception $e) {
+    echo "Token inválido: " . $e->getMessage();
+}
+?>
+
+<?php
+
+$input = $_POST['filename'] ?? '';
+$safe_input = escapeshellarg(basename($input));
+$allowed_extensions = ['txt', 'log'];
+$file_ext = pathinfo($safe_input, PATHINFO_EXTENSION);
+if (in_array($file_ext, $allowed_extensions)) {
+    $output = shell_exec("cat /safe_directory/" . $safe_input);
+    echo htmlspecialchars($output);
+} else {
+    echo "Extensão de arquivo não permitida.";
+}
+?>
+<?php
+
+$comment = $_POST['comment'] ?? '';
+$comment_sanitized = filter_var($comment, FILTER_SANITIZE_STRING, FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH);
+if (strlen($comment_sanitized) <= 500 && preg_match('/^[a-zA-Z0-9\s.,!?]+$/u', $comment_sanitized)) {
+    echo "Comentário válido: " . htmlspecialchars($comment_sanitized, ENT_QUOTES, 'UTF-8');
+} else {
+    echo "Comentário inválido ou muito longo (máximo 500 caracteres).";
+}
+?>
+
+<?php
+
+$target_dir = "uploads/";
+$max_file_size = 2 * 1024 * 1024; 
+$allowed_mime = ['image/jpeg', 'image/png'];
+$filename = uniqid('img_', true) . '.' . pathinfo($_FILES['image']['name'] ?? '', PATHINFO_EXTENSION);
+$target_file = $target_dir . $filename;
+if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+    if ($_FILES['image']['size'] > $max_file_size) {
+        die("Arquivo muito grande. Máximo: 2MB.");
+    }
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime_type = finfo_file($finfo, $_FILES['image']['tmp_name']);
+    finfo_close($finfo);
+    if (in_array($mime_type, $allowed_mime) && getimagesize($_FILES['image']['tmp_name'])) {
+        if (move_uploaded_file($_FILES['image']['tmp_name'], $target_file)) {
+            echo "Imagem carregada: " . htmlspecialchars($filename);
+        } else {
+            echo "Erro ao mover a imagem.";
+        }
+    } else {
+        echo "Apenas JPEG/PNG permitidos.";
+    }
+} else {
+    echo "Erro no upload da imagem.";
+}
+?>
+
+<?php
+
+$pdo = new PDO('mysql:host=localhost;dbname=shop', 'user', getenv('DB_PASSWORD'), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$category = $_POST['category'] ?? '';
+$min_price = filter_var($_POST['min_price'] ?? 0, FILTER_VALIDATE_FLOAT);
+$stmt = $pdo->prepare("SELECT name, price FROM products WHERE category = :category AND price >= :min_price");
+$stmt->bindParam(':category', $category, PDO::PARAM_STR);
+$stmt->bindParam(':min_price', $min_price, PDO::PARAM_STR);
+$stmt->execute();
+$products = $stmt->fetchAll(PDO::FETCH_ASSOC);
+foreach ($products as $product) {
+    echo "Produto: " . htmlspecialchars($product['name']) . " - Preço: " . htmlspecialchars($product['price']) . "<br>";
+}
+?>
+
+<?php
+
+session_start();
+$session_timeout = 1800; 
+if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $session_timeout)) {
+    session_unset();
+    session_destroy();
+    die("Sessão expirada.");
+}
+$_SESSION['last_activity'] = time();
+$_SESSION['user_id'] = 123; 
+echo "Sessão ativa para o usuário ID: " . $_SESSION['user_id'];
+?>
+
+<?php
+
+session_start();
+function generateCsrfToken()
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_SERVER['HTTP_X_CSRF_TOKEN'])) {
+    if (!hash_equals($_SESSION['csrf_token'] ?? '', $_SERVER['HTTP_X_CSRF_TOKEN'])) {
+        http_response_code(403);
+        die("Token CSRF inválido.");
+    }
+    echo "Requisição AJAX processada com sucesso.";
+}
+$csrf_token = generateCsrfToken();
+echo "<script>const csrfToken = '" . htmlspecialchars($csrf_token) . "';</script>";
+?>
+
+<?php
+
+$cpf = $_POST['cpf'] ?? '';
+$cpf_sanitized = preg_replace('/[^0-9]/', '', $cpf);
+if (preg_match('/^\d{11}$/', $cpf_sanitized)) {
+    
+    $is_valid = true; 
+    if ($is_valid) {
+        echo "CPF válido: " . htmlspecialchars($cpf_sanitized);
+    } else {
+        echo "CPF inválido.";
+    }
+} else {
+    echo "CPF deve conter 11 dígitos.";
+}
+?>
+
+<?php
+
+$data = $_POST['sensitive_data'] ?? '';
+$key = hex2bin(getenv('ENCRYPTION_KEY')); 
+$cipher = 'aes-256-cbc';
+$iv = random_bytes(openssl_cipher_iv_length($cipher));
+$encrypted = openssl_encrypt($data, $cipher, $key, 0, $iv);
+if ($encrypted !== false) {
+    $encrypted_package = base64_encode($iv . $encrypted);
+    echo "Dados criptografados: " . $encrypted_package;
+} else {
+    echo "Erro na criptografia.";
+}
+?>
+
+<?php
+
+session_start();
+$page_id = $_GET['page_id'] ?? 0;
+$user_role = $_SESSION['role'] ?? 'guest';
+$pdo = new PDO('mysql:host=localhost;dbname=app', 'user', getenv('DB_PASSWORD'), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$stmt = $pdo->prepare("SELECT access_level FROM pages WHERE id = ?");
+$stmt->execute([$page_id]);
+$page = $stmt->fetch();
+$required_role = $page['access_level'] ?? 'admin';
+if ($user_role === $required_role || $user_role === 'admin') {
+    echo "Acesso concedido à página.";
+} else {
+    http_response_code(403);
+    echo "Acesso negado.";
+}
+?>
+
+<?php
+
+$to = filter_var($_POST['email'] ?? '', FILTER_SANITIZE_EMAIL);
+$subject = filter_var($_POST['subject'] ?? '', FILTER_SANITIZE_STRING, FILTER_FLAG_STRIP_LOW);
+$message = filter_var($_POST['message'] ?? '', FILTER_SANITIZE_STRING, FILTER_FLAG_STRIP_LOW);
+if (filter_var($to, FILTER_VALIDATE_EMAIL) && strlen($subject) <= 100 && strlen($message) <= 1000) {
+    $headers = "From: no-reply@example.com\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+    if (mail($to, $subject, $message, $headers)) {
+        echo "E-mail enviado com sucesso.";
+    } else {
+        echo "Erro ao enviar o e-mail.";
+    }
+} else {
+    echo "Dados de e-mail inválidos.";
+}
+?>
+
+<?php
+
+ini_set('display_errors', 'Off');
+ini_set('log_errors', 'On');
+ini_set('error_log', '/var/log/php/app_errors.log');
+error_reporting(E_ALL & ~E_NOTICE);
+set_error_handler(function ($errno, $errstr, $errfile, $errline) {
+    $log_message = sprintf(
+        "[%s] Erro %d: %s em %s:%d\n",
+        date('Y-m-d H:i:s'),
+        $errno,
+        $errstr,
+        $errfile,
+        $errline
+    );
+    error_log($log_message, 3, '/var/log/php/app_errors.log');
+    http_response_code(500);
+    echo "Erro interno. Tente novamente mais tarde.";
+    return true;
+});
+try {
+    trigger_error("Teste de erro personalizado", E_USER_ERROR);
+} catch (Throwable $e) {
+    error_log("Exceção: " . $e->getMessage());
+}
+?>
+
+<?php
+
+$url = $_POST['url'] ?? '';
+$url_sanitized = filter_var($url, FILTER_SANITIZE_URL);
+$allowed_protocols = ['https'];
+$parsed_url = parse_url($url_sanitized);
+if ($parsed_url && in_array($parsed_url['scheme'] ?? '', $allowed_protocols) && filter_var($url_sanitized, FILTER_VALIDATE_URL)) {
+    echo "URL válida: " . htmlspecialchars($url_sanitized);
+} else {
+    echo "URL inválida ou protocolo não permitido (apenas HTTPS).";
+}
+?>
+
+<?php
+
+$password = $_POST['password'] ?? '';
+$hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+echo "Senha hasheada: " . $hash;
+$stored_hash = '$2y$12$...'; 
+if (password_verify($password, $stored_hash)) {
+    if (password_needs_rehash($stored_hash, PASSWORD_BCRYPT, ['cost' => 12])) {
+        $new_hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+        
+    }
+    echo "Senha válida.";
+} else {
+    echo "Senha inválida.";
+}
+?>
+
+<?php
+
+libxml_disable_entity_loader(true);
+$xml_data = $_POST['xml_data'] ?? '';
+$doc = new DOMDocument();
+$doc->loadXML($xml_data, LIBXML_NOENT | LIBXML_DTDLOAD);
+$parsed = simplexml_import_dom($doc);
+if ($parsed) {
+    echo "XML processado: " . htmlspecialchars($parsed->asXML());
+} else {
+    error_log("Erro ao processar XML");
+    echo "XML inválido.";
+}
+?>
+
+<?php
+
+session_start();
+$file_id = filter_var($_GET['file_id'] ?? 0, FILTER_VALIDATE_INT);
+if ($file_id === false) {
+    die("ID de arquivo inválido.");
+}
+$pdo = new PDO('mysql:host=localhost;dbname=files', 'user', getenv('DB_PASSWORD'));
+$stmt = $pdo->prepare("SELECT filename, user_id FROM uploads WHERE id = ?");
+$stmt->execute([$file_id]);
+$file = $stmt->fetch();
+if ($file && $file['user_id'] == ($_SESSION['user_id'] ?? 0)) {
+    $filepath = 'Uploads/' . basename($file['filename']);
+    if (file_exists($filepath)) {
+        header('Content-Type: application/octet-stream');
+        header('Content-Disposition: attachment; filename="' . basename($file['filename']) . '"');
+        readfile($filepath);
+        exit;
+    }
+}
+http_response_code(403);
+echo "Arquivo não encontrado ou acesso negado.";
+?>
+
+<?php
+
+$datetime = $_POST['event_datetime'] ?? '';
+$datetime_obj = DateTime::createFromFormat('Y-m-d H:i:s', $datetime);
+if ($datetime_obj && $datetime_obj->format('Y-m-d H:i:s') === $datetime) {
+    $now = new DateTime();
+    if ($datetime_obj >= $now) {
+        echo "Data e hora válidas: " . htmlspecialchars($datetime);
+    } else {
+        echo "A data e hora devem ser no futuro.";
+    }
+} else {
+    echo "Formato inválido (use AAAA-MM-DD HH:MM:SS).";
+}
+?>
+
+<?php
+
+session_start();
+$max_attempts = 3;
+$lockout_time = 600; 
+if (!isset($_SESSION['login_attempts'])) {
+    $_SESSION['login_attempts'] = 0;
+    $_SESSION['lockout_until'] = 0;
+}
+if ($_SESSION['login_attempts'] >= $max_attempts && time() < $_SESSION['lockout_until']) {
+    die("Conta bloqueada por 10 minutos.");
+}
+$username = $_POST['username'] ?? '';
+$password = $_POST['password'] ?? '';
+$pdo = new PDO('mysql:host=localhost;dbname=users', 'user', getenv('DB_PASSWORD'));
+$stmt = $pdo->prepare("SELECT password_hash FROM users WHERE username = ?");
+$stmt->execute([$username]);
+$user = $stmt->fetch();
+if ($user && password_verify($password, $user['password_hash'])) {
+    $_SESSION['login_attempts'] = 0;
+    $_SESSION['logged_in'] = true;
+    echo "Login bem-sucedido.";
+} else {
+    $_SESSION['login_attempts']++;
+    if ($_SESSION['login_attempts'] >= $max_attempts) {
+        $_SESSION['lockout_until'] = time() + $lockout_time;
+    }
+    echo "Credenciais inválidas.";
+}
+?>
+
+<?php
+
+$input = $_POST['data'] ?? [];
+$filters = [
+    'username' => FILTER_SANITIZE_STRING,
+    'email' => FILTER_SANITIZE_EMAIL,
+    'age' => [
+        'filter' => FILTER_VALIDATE_INT,
+        'options' => ['min_range' => 13, 'max_range' => 100]
+    ],
+    'score' => FILTER_VALIDATE_FLOAT
+];
+$sanitized = filter_var_array($input, $filters);
+if (isset($sanitized['email']) && !filter_var($sanitized['email'], FILTER_VALIDATE_EMAIL)) {
+    $sanitized['email'] = null;
+}
+echo "Dados sanitizados: <pre>" . htmlspecialchars(print_r($sanitized, true)) . "</pre>";
+?>
+
+<?php
+
+$redirect = $_GET['next'] ?? '';
+$whitelist = ['/home', '/profile', '/dashboard'];
+$parsed = parse_url($redirect, PHP_URL_PATH);
+if ($parsed && in_array($parsed, $whitelist)) {
+    header("Location: " . $redirect);
+    exit;
+} else {
+    header("Location: /home");
+    exit;
+}
+?>
+
+<?php
+
+$user_id = $_SESSION['user_id'] ?? 0;
+$secret = getenv('TOKEN_SECRET');
+$token = hash_hmac('sha256', $user_id . time(), $secret);
+$pdo = new PDO('mysql:host=localhost;dbname=users', 'user', getenv('DB_PASSWORD'));
+$stmt = $pdo->prepare("INSERT INTO password_resets (user_id, token, expires_at) VALUES (?, ?, ?)");
+$expires = date('Y-m-d H:i:s', strtotime('+1 hour'));
+$stmt->execute([$user_id, $token, $expires]);
+echo "Token de redefinição: " . htmlspecialchars($token);
+?>
+
+<?php
+
+$filename = $_POST['file'] ?? '';
+$safe_filename = escapeshellarg(basename($filename));
+$allowed_extensions = ['txt', 'csv'];
+$ext = pathinfo($safe_filename, PATHINFO_EXTENSION);
+if (in_array($ext, $allowed_extensions)) {
+    $output = shell_exec("cat /safe_dir/" . $safe_filename);
+    echo "Conteúdo: " . htmlspecialchars($output);
+} else {
+    echo "Extensão não permitida.";
+}
+?>
