@@ -39,10 +39,6 @@ def processar_novo_arquivo(arquivo_path: str, pasta_saida: str, prefixo_arquivo:
 
     with open(arquivo_path, 'r', encoding='utf-8', errors='ignore') as f:
         conteudo = f.read()
-
-    # --- LÓGICA DE EXTRAÇÃO MELHORADA ---
-    # Em vez de dividir por linhas, procuramos ativamente por blocos válidos.
-    # re.DOTALL faz com que o '.' também corresponda a quebras de linha.
     pattern = re.compile(r"<\?php.*?\?>", re.DOTALL)
     snippets = pattern.findall(conteudo)
 
