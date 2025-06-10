@@ -1,0 +1,1 @@
+<?php echo htmlspecialchars($csrf_token); ?>
